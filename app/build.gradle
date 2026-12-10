@@ -1,0 +1,96 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+/*
+ * Copyright 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+
+android {
+    compileSdk 37
+
+    defaultConfig {
+        applicationId "com.surfwatch.tiles"
+        minSdkVersion 26
+        targetSdkVersion 33
+        versionCode 1
+        versionName "1.0"
+
+        def stormglassApiKey = localProperties.getProperty('stormglass.apiKey') ?: System.getenv('STORMGLASS_API_KEY') ?: ""
+        buildConfigField "String", "STORMGLASS_API_KEY", "\"${stormglassApiKey}\""
+    }
+
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    namespace 'com.surfwatch.tiles'
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_11
+        freeCompilerArgs.addAll(
+            "-opt-in=kotlin.RequiresOptIn",
+            "-opt-in=com.google.android.horologist.tiles.ExperimentalHorologistTilesApi",
+            "-opt-in=com.google.android.horologist.compose.tools.ExperimentalHorologistComposeToolsApi"
+        )
+    }
+}
+
+dependencies {
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    def composeVersion = '1.6.6'
+    implementation "androidx.concurrent:concurrent-futures-ktx:1.3.0"
+    implementation 'androidx.datastore:datastore-preferences:1.3.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.11.1'
+    def protoLayoutVersion = '1.4.2'
+    implementation "androidx.wear.protolayout:protolayout:$protoLayoutVersion"
+    implementation "androidx.wear.protolayout:protolayout-expression:$protoLayoutVersion"
+    implementation "androidx.wear.protolayout:protolayout-material:$protoLayoutVersion"
+    implementation "androidx.wear.tiles:tiles:1.6.2"
+    debugImplementation "androidx.wear.tiles:tiles-tooling:1.6.2"
+    debugImplementation "androidx.wear.tiles:tiles-tooling-preview:1.6.2"
+    implementation 'androidx.wear:wear:1.4.0'
+    implementation 'androidx.wear.compose:compose-material:1.7.2'
+    implementation 'androidx.wear.compose:compose-foundation:1.7.2'
+    def horologistVersion = '0.7.15'
+    implementation "com.google.android.horologist:horologist-compose-tools:$horologistVersion"
+    implementation "com.google.android.horologist:horologist-tiles:$horologistVersion"
+    implementation 'io.coil-kt:coil-compose:2.7.0'
+    def kotlinX = '1.11.0'
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$kotlinX"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-guava:$kotlinX"
+    implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0"
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
+    implementation 'com.google.android.gms:play-services-location:21.4.0'
+    testImplementation 'junit:junit:4.13.2'
+}

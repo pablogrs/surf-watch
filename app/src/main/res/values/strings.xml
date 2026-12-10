@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Surf Watch</string>
+    <string name="tile_label">Surf Watch</string>
+    <string name="tile_description">Real-time wind, swell, tide, and astronomy forecast</string>
+    <string name="settings_label">Surf Settings</string>
+</resources>

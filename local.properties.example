@@ -1,0 +1,9 @@
+## Local configuration template for Surf Watch
+# Copy this file to local.properties (which is git-ignored) and fill in your values.
+#
+# Location of the Android SDK:
+# sdk.dir=/path/to/Android/Sdk
+#
+# Stormglass API Personal Access Token (PAT) / API Key (https://stormglass.io/)
+# If left blank, the app will run using bundled offline sample forecast data.
+stormglass.apiKey=
