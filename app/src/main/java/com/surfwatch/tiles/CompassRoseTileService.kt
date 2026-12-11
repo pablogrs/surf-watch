@@ -1,4 +1,4 @@
-package com.surfwatch.tiles
+package com.seaside.surfwatch
 
 import android.content.Context
 import androidx.wear.protolayout.ActionBuilders
@@ -22,15 +22,15 @@ import androidx.wear.protolayout.material.Typography
 import androidx.wear.tiles.RequestBuilders
 import androidx.wear.tiles.TileBuilders
 import androidx.wear.protolayout.LayoutElementBuilders.Image
-import com.surfwatch.tiles.R
-import com.surfwatch.tiles.data.AstronomyData
-import com.surfwatch.tiles.data.SettingsManager
-import com.surfwatch.tiles.data.StormglassAstronomyResponse
-import com.surfwatch.tiles.data.StormglassRepo
-import com.surfwatch.tiles.data.StormglassTideResponse
-import com.surfwatch.tiles.data.StormglassWeatherResponse
-import com.surfwatch.tiles.data.TideData
-import com.surfwatch.tiles.data.WeatherHour
+import com.seaside.surfwatch.R
+import com.seaside.surfwatch.data.AstronomyData
+import com.seaside.surfwatch.data.SettingsManager
+import com.seaside.surfwatch.data.StormglassAstronomyResponse
+import com.seaside.surfwatch.data.StormglassRepo
+import com.seaside.surfwatch.data.StormglassTideResponse
+import com.seaside.surfwatch.data.StormglassWeatherResponse
+import com.seaside.surfwatch.data.TideData
+import com.seaside.surfwatch.data.WeatherHour
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.Tasks
@@ -237,7 +237,7 @@ class CompassRoseTileService : SuspendingTileService() {
             .setAndroidActivity(
                 ActionBuilders.AndroidActivity.Builder()
                     .setPackageName(context.packageName)
-                    .setClassName("com.surfwatch.tiles.SettingsActivity")
+                    .setClassName("com.seaside.surfwatch.SettingsActivity")
                     .build()
             )
             .build()

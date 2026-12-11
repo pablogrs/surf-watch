@@ -1,4 +1,4 @@
-package com.surfwatch.tiles
+package com.seaside.surfwatch
 
 import android.Manifest
 import android.content.Context
@@ -52,8 +52,8 @@ import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Scaffold
 import androidx.wear.compose.material.Text
 import androidx.wear.compose.material.TimeText
-import com.surfwatch.tiles.data.SettingsManager
-import com.surfwatch.tiles.data.SurfSpot
+import com.seaside.surfwatch.data.SettingsManager
+import com.seaside.surfwatch.data.SurfSpot
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.Tasks

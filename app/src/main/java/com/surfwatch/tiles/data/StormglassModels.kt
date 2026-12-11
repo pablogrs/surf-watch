@@ -1,4 +1,4 @@
-package com.surfwatch.tiles.data
+package com.seaside.surfwatch.data
 
 import kotlinx.serialization.Serializable
 

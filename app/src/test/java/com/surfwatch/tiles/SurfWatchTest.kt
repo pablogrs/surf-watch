@@ -1,6 +1,6 @@
-package com.surfwatch.tiles
+package com.seaside.surfwatch
 
-import com.surfwatch.tiles.data.SettingsManager
+import com.seaside.surfwatch.data.SettingsManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue

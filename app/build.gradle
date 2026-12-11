@@ -32,7 +32,7 @@ android {
     compileSdk 37
 
     defaultConfig {
-        applicationId "com.surfwatch.tiles"
+        applicationId "com.seaside.surfwatch"
         minSdkVersion 26
         targetSdkVersion 33
         versionCode 1
@@ -52,7 +52,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
-    namespace 'com.surfwatch.tiles'
+    namespace 'com.seaside.surfwatch'
 }
 
 kotlin {
