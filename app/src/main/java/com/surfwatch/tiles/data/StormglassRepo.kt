@@ -1,4 +1,4 @@
-package com.surfwatch.tiles.data
+package com.seaside.surfwatch.data
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers

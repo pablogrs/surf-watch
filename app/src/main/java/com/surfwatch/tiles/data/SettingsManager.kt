@@ -1,10 +1,10 @@
-package com.surfwatch.tiles.data
+package com.seaside.surfwatch.data
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.wear.tiles.TileService
-import com.surfwatch.tiles.BuildConfig
-import com.surfwatch.tiles.CompassRoseTileService
+import com.seaside.surfwatch.BuildConfig
+import com.seaside.surfwatch.CompassRoseTileService
 
 data class SurfSpot(
     val id: String,
